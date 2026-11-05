@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_ingredient": {
+    "has_plates_steel": {
       "conditions": {
         "items": [
           {
-            "tag": "c:ingots/steel"
+            "tag": "c:plates/steel"
           }
         ]
       },
@@ -13,20 +13,20 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:smithing/steel_shovel"
+        "recipes": "alloyed:steel_ladder_from_plates_steel_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_ingredient",
+      "has_plates_steel",
       "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "alloyed:smithing/steel_shovel"
+      "alloyed:steel_ladder_from_plates_steel_stonecutting"
     ]
   }
 }

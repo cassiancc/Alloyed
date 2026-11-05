@@ -17,6 +17,7 @@ import it.unimi.dsi.fastutil.ints.IntList;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,12 +33,23 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
-import net.minecraft.world.level.block.entity.FuelValues;
+//? if <26.3 {
+//import net.minecraft.world.level.block.entity.FuelValues;
+//?} else {
+import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+import net.minecraft.world.phys.Vec3;
+//?}
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -245,20 +257,37 @@ public class ForgeBlockEntity extends BlockEntity implements
 		return false;
 	}
 
-	public static int getBurnTime(Level level, ItemStack fuel) {
+	public int getBurnTime(Level level, ItemStack fuel) {
 		if (level == null) return 0;
-		//? fabric
-		return level.fuelValues().burnDuration(fuel);
-		//? neoforge
+		//? if >26.2 {
+		return ResolvableInt.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::burnTime, this.getLootContext((ServerLevel) level), 0);
+		//?} else if fabric {
+		/*return level.fuelValues().burnDuration(fuel);
+		*///?} else if neoforge
 		/*return fuel.getBurnTime(null, level.fuelValues());*/
 	}
 
-	public static boolean isFuel(Level level, ItemStack fuel) {
-		return isFuel(level.fuelValues(), fuel);
+	//? if >26.2 {
+	protected LootContext getLootContext(final ServerLevel level) {
+		return new net.minecraft.world.level.storage.loot.LootContext.Builder(
+				new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+						.withParameter(LootContextParams.BLOCK_STATE, this.getBlockState())
+						.withParameter(LootContextParams.BLOCK_ENTITY, this)
+						.withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(this.getBlockPos()))
+						.withParameter(LootContextParams.CONTAINER, this)
+						.create(LootContextParamSets.CONTAINER_PROCESS)
+		)
+				.create(Optional.empty());
 	}
+	//?}
 
-	public static boolean isFuel(FuelValues level, ItemStack fuel) {
-		return level.isFuel(fuel);
+	public static boolean isFuel(Level level, ItemStack fuel) {
+		//? if >26.2 {
+		return fuel.has(DataComponents.COOKING_FUEL);
+		//?} else {
+		/*return level.fuelValues().isFuel(fuel);
+		*///?}
+
 	}
 
 	private static void craftItem(ForgeBlockEntity entity) {

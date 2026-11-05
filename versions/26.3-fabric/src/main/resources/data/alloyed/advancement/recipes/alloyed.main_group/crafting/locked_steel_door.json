@@ -5,7 +5,9 @@
       "conditions": {
         "items": [
           {
-            "tag": "c:ingots/steel"
+            "items": [
+              "alloyed:steel_door"
+            ]
           }
         ]
       },
@@ -13,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:smithing/steel_boots"
+        "recipes": "alloyed:crafting/locked_steel_door"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "alloyed:smithing/steel_boots"
+      "alloyed:crafting/locked_steel_door"
     ]
   }
 }

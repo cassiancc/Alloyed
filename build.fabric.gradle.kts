@@ -12,6 +12,7 @@ version = "${property("mod.version")}+${property("deps.minecraft")}"
 
 
 tasks.named<ProcessResources>("processResources") {
+    duplicatesStrategy = DuplicatesStrategy.WARN
     fun prop(name: String) = project.property(name) as String
 
     val props = HashMap<String, String>().apply {
@@ -216,7 +217,7 @@ tasks {
 }
 
 java {
-    withSourcesJar()
+//    withSourcesJar()
     val javaCompat = if (stonecutter.eval(stonecutter.current.version, ">26")) {
         JavaVersion.VERSION_25
     } else {
@@ -255,18 +256,16 @@ publishMods {
     modLoaders.add("fabric")
 
     modrinth {
-        additionalFile(tasks.named<org.gradle.jvm.tasks.Jar>("sourcesJar")) {
-            type.set(SOURCES_JAR)
-        }
+//        additionalFile(tasks.named<org.gradle.jvm.tasks.Jar>("sourcesJar")) {
+//            type.set(SOURCES_JAR)
+//        }
         projectId = property("publish.modrinth") as String
         accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
-        requires("create-fabric")
-        if (hasProperty("deps.emi")) {
-            optional("emi")
-        }
+        optional("rrv")
+
     }
 
     curseforge {

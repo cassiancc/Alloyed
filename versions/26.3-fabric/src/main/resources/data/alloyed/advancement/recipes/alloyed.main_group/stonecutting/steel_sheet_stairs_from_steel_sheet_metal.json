@@ -5,7 +5,9 @@
       "conditions": {
         "items": [
           {
-            "tag": "c:ingots/steel"
+            "items": [
+              "alloyed:steel_sheet_metal"
+            ]
           }
         ]
       },
@@ -13,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:smithing/steel_axe"
+        "recipes": "alloyed:stonecutting/steel_sheet_stairs_from_steel_sheet_metal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "alloyed:smithing/steel_axe"
+      "alloyed:stonecutting/steel_sheet_stairs_from_steel_sheet_metal"
     ]
   }
 }

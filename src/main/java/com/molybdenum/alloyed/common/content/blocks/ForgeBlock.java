@@ -37,9 +37,8 @@ public class ForgeBlock extends BaseEntityBlock {
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
 	}
 
-	@Override
 	protected MapCodec<? extends BaseEntityBlock> codec() {
-		return simpleCodec(ForgeBlock::new);
+		return null;
 	}
 
 	/* FACING */

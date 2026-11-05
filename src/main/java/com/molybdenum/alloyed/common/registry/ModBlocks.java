@@ -177,7 +177,7 @@ public class ModBlocks {
 
     private static BlockEntry<WeatheringCopperStairBlock> registerCutBronzeStairs(String id, WeatheringCopper.WeatherState state) {
         return registerBlock(id+"_stairs", properties ->
-                new WeatheringCopperStairBlock(state, Blocks.BRICK_STAIRS.defaultBlockState(), properties), Blocks.CUT_COPPER.weathering().unaffected());
+                new WeatheringCopperStairBlock(state, Blocks.BRICK_STAIRS.defaultBlockState(), properties), CUT_COPPER);
     }
 
     private static BlockEntry<SteelDoorBlock> steelDoorBlock(boolean locked, BlockEntry<SteelDoorBlock> normalDoor) {

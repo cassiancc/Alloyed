@@ -68,19 +68,31 @@ public class ModItems {
 
     public static final ItemEntry<Item> STEEL_AXE = registerItem(
             "steel_axe",
-            properties -> new AxeItem(ModItemTiers.STEEL, 5.0F, -3.0F, properties.axe(ModItemTiers.STEEL, 5.0F, -3.0F))
+            //~ if >26.2 'AxeItem'->'Item'
+            properties -> new Item(
+                    //? if <26.3
+                    //ModItemTiers.STEEL, 5.0F, -3.0F,
+                    properties.axe(ModItemTiers.STEEL, 5.0F, -3.0F))
     );
 
 
     public static final ItemEntry<Item> STEEL_SHOVEL = registerItem(
             "steel_shovel",
-            properties -> new ShovelItem(ModItemTiers.STEEL, 1.5F, -3.0F, properties.shovel(ModItemTiers.STEEL, 1.5F, -3.0F))
+            //~ if >26.2 'ShovelItem'->'Item'
+            properties -> new Item(
+                    //? if <26.3
+                    //ModItemTiers.STEEL, 1.5F, -3.0F,
+                    properties.shovel(ModItemTiers.STEEL, 1.5F, -3.0F))
     );
 
 
     public static final ItemEntry<Item> STEEL_HOE = registerItem(
             "steel_hoe",
-            properties -> new HoeItem(ModItemTiers.STEEL,-3, 0.0F, properties.hoe(ModItemTiers.STEEL, -3, 0.0F))
+            //~ if >26.2 'HoeItem'->'Item'
+            properties -> new Item(
+                    //? if <26.3
+                    //ModItemTiers.STEEL,-3, 0.0F,
+                    properties.hoe(ModItemTiers.STEEL, -3, 0.0F))
     );
 
 

@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "c:ingots/steel"
+            "tag": "c:storage_blocks/bronze"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:smithing/steel_pickaxe"
+        "recipes": "alloyed:crafting/bronze_ingot_from_decompacting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "alloyed:smithing/steel_pickaxe"
+      "alloyed:crafting/bronze_ingot_from_decompacting"
     ]
   }
 }
