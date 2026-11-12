@@ -1,8 +1,2 @@
-### Added
-- Russian translation (thanks @shndrx!)
-- Turkish translation (thanks @Zeynep!)
-
 ### Fixed
-- Encasing not working on NeoForge.
-- Transparency issues on NeoForge.
-- Lighting issues with LambDynamicLights.
+- Mod loaded condition with Farmer's Delight installed but not Create.

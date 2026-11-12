@@ -2,9 +2,19 @@
   "type": "create:mechanical_crafting",
   "accept_mirrored": true,
   "neoforge:conditions": [
+
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "farmersdelight"
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "farmersdelight"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        }
+      ]
     }
   ],
   "key": {
@@ -22,6 +32,7 @@
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
+        "create",
         "farmersdelight"
       ]
     }
