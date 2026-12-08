@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:stonecutting/steel_sheet_metal_from_steel_block"
+        "recipes": "alloyed:stonecutting/steel_sheet_metal_from_steel_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

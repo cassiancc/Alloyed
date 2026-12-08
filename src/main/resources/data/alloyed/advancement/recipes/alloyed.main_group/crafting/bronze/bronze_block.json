@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:crafting/bronze/bronze_block"
+        "recipes": "alloyed:crafting/bronze/bronze_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -96,7 +96,7 @@ public class ModItems {
     );
 
 
-    public static final ItemEntry<ShearsItem> STEEL_SHEARS = registerItem("steel_shears", properties -> new ShearsItem(properties.component(DataComponents.TOOL, ShearsItem.createToolProperties()).durability(750).repairable(ModTags.Items.STEEL_INGOT)));
+    public static final ItemEntry<ShearsItem> STEEL_SHEARS = registerItem("steel_shears", properties -> new ShearsItem(properties.delayedComponent(DataComponents.TOOL, ShearsItem::createToolProperties).durability(750).repairable(ModTags.Items.STEEL_INGOT)));
 
 
     public static final ItemEntry<Item> STEEL_FISHING_ROD = registerItem("steel_fishing_rod", properties -> registerFishingRod(properties.stacksTo(1).repairable(ModTags.Items.STEEL_INGOT)));

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:steel_ladder_from_plates_steel_stonecutting"
+        "recipes": "alloyed:steel_ladder_from_plates_steel_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

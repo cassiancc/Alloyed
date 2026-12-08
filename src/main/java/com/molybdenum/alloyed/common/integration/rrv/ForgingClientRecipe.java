@@ -1,7 +1,9 @@
 package com.molybdenum.alloyed.common.integration.rrv;
 
 import cc.cassian.rrv.api.ActionType;
+import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
@@ -9,8 +11,8 @@ import com.molybdenum.alloyed.client.screen.ForgeScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -88,28 +90,39 @@ public class ForgingClientRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        this.ingredients.forEach(slotFillContext::bindSlot);
-
+    public void addSlots(SlotPlacementDefinition builder) {
+        //ingredients
+        builder.addItemSlot(ingredients.get(0), 2, 3);
+        builder.addItemSlot(ingredients.get(1), 20, 3);
+        builder.addItemSlot(ingredients.get(2), 38, 3);
+        builder.addItemSlot(ingredients.get(3), 2, 21);
+        builder.addItemSlot(ingredients.get(4), 20, 21);
+        builder.addItemSlot(ingredients.get(5), 38, 21);
+        builder.addItemSlot(ingredients.get(6), 2, 39);
+        builder.addItemSlot(ingredients.get(7), 20, 39);
+        builder.addItemSlot(ingredients.get(8), 38, 39);
+        // fuel
         SlotContent slotContent = SlotContent.of(Items.COAL);
         slotContent.setType(ActionType.RESULT);
-        slotFillContext.bindOptionalSlot(9, slotContent, RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
-        slotFillContext.addAdditionalStackModifier(9, (stack, components) -> {
+        builder.addItemSlot(slotContent, 66, 39).bindOptionalSlot(RecipeViewMenu.OptionalSlotRenderer.DEFAULT).addAdditionalStackModifier((stack, components) -> {
             components.set(0, Component.translatable("rrv.cooking.furnace_fuel"));
-        });;
-
+        });
+        //output
         var result = SlotContent.of(this.result);
         result.setType(ActionType.RESULT);
-        slotFillContext.bindSlot(10, result);
+        builder.addItemSlot(result, 94, 12);
     }
 
     @Override
-    public void renderRecipe(RecipeViewScreen screen, RecipePosition recipePosition, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void renderRecipe(RecipeScreenContext context) {
         int i = 9;
         int x = 37;
         int y = 38;
+        var mouseX = context.absoluteMouseX();
+        var mouseY = context.absoluteMouseY();
+        GuiGraphicsExtractor guiGraphics = context.guiGraphics();
         while (i > 0) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, DEFAULT_SLOT_TEXTURE, x, y, 0, 0, 18, 18, 18, 18);
+            guiGraphics.blit(GuiPipeline.TEXTURED, DEFAULT_SLOT_TEXTURE, x, y, 0, 0, 18, 18, 18, 18);
             i--;
             if (i==3 || i==6) {
                 y -=18;
@@ -119,13 +132,13 @@ public class ForgingClientRecipe implements ReliableClientRecipe {
             }
         }
         if (shapeless) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("rrv", "crafting_shapeless"), 26, 14, 0, 0, 92, 42, 26, 14);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, Identifier.fromNamespaceAndPath("rrv", "crafting_shapeless"), 26, 14, 0, 0, 92, 42, 26, 14);
             if ((mouseX > 92 && mouseX < 122) && (mouseY>42 && mouseY < 56)) {
-                guiGraphics.setComponentTooltipForNextFrame(screen.getFont(), List.of(Component.translatable("view.rrv.type.crafting.shapeless")), mouseX+recipePosition.left(), mouseY+recipePosition.top());
+                context.setTooltip(Component.translatable("view.rrv.type.crafting.shapeless"));
             }
         }
         if ((mouseX > 56 && mouseX < 84) && (mouseY>10 && mouseY < 30)) {
-            drawCookTime(cookTime, guiGraphics, mouseX+recipePosition.left(), mouseY+recipePosition.top());
+            drawCookTime(cookTime, guiGraphics, context.mouseX(), context.mouseY());
         }
     }
 

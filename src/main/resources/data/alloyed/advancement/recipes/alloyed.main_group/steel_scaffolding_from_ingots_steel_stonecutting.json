@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "alloyed:steel_scaffolding_from_ingots_steel_stonecutting"
+        "recipes": "alloyed:steel_scaffolding_from_ingots_steel_stonecutting"
       }
     }
   },

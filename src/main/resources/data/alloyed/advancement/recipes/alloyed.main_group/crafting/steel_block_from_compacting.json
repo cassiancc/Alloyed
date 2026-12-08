@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "alloyed:crafting/steel_block_from_compacting"
+        "recipes": "alloyed:crafting/steel_block_from_compacting"
       }
     }
   },

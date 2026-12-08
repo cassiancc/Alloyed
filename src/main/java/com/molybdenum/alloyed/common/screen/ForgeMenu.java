@@ -54,13 +54,13 @@ public class ForgeMenu extends AbstractContainerMenu {
 		// inventory
 		for (int x = 0; x < 3; ++x) {
 			for (int y = 0; y < 9; ++y) {
-				this.addSlot(new Slot(pPlayerInventory, y + x * 9 + 9, 8 + y * 18, 84 + x * 18));
+				this.addSlot(new Slot(pPlayerInventory, y + x * 9 + 9, 8 + y * 18, 84 + x * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		// hotbar
 		for (int x = 0; x < 9; ++x) {
-			this.addSlot(new Slot(pPlayerInventory, x, 8 + x * 18, 142));
+			this.addSlot(new Slot(pPlayerInventory, x, 8 + x * 18, 142, Slot.Section.HOTBAR));
 		}
 
 		addDataSlots(data);

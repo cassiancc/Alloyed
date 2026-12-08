@@ -13,6 +13,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -49,7 +50,7 @@ public class ModBlocks {
 
 
     public static final BlockEntry<BronzeBellBlock> BRONZE_BELL = registerBlock("bronze_bell", BronzeBellBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion()
-            .sound(SoundType.ANVIL));
+            .sound(BlockSoundSets.ANVIL));
 
 
 
@@ -75,7 +76,7 @@ public class ModBlocks {
 
     public static final BlockEntry<TrapDoorBlock> STEEL_TRAPDOOR = registerBlock("steel_trapdoor", properties -> new TrapDoorBlock(ModBlockSetTypes.STEEL, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_TRAPDOOR));
 
-    public static final BlockEntry<FenceBlock> STEEL_MESH_FENCE = registerBlock("steel_mesh_fence", FenceBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.CHAIN), !Platform.isLoaded("createdeco"));
+    public static final BlockEntry<FenceBlock> STEEL_MESH_FENCE = registerBlock("steel_mesh_fence", FenceBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(BlockSoundSets.CHAIN), !Platform.isLoaded("createdeco"));
     public static final BlockEntry<ForgeBlock> FORGE = registerBlock("forge", ForgeBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(4f).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().lightLevel(state->{
         if (state.getValue(ForgeBlock.LIT)) return 13;
         return 0;
@@ -87,7 +88,7 @@ public class ModBlocks {
     }
 
     public static BlockBehaviour.@NotNull Properties steelProperties(BlockBehaviour.Properties properties) {
-        return properties.sound(SoundType.NETHERITE_BLOCK).strength(5, 14).mapColor(MapColor.COLOR_GRAY);
+        return properties.sound(BlockSoundSets.NETHERITE_BLOCK).strength(5, 14).mapColor(MapColor.COLOR_GRAY);
     }
 
     public static BlockBehaviour.@NotNull Properties steelProperties() {
@@ -95,7 +96,7 @@ public class ModBlocks {
     }
 
     public static BlockBehaviour.@NotNull Properties bronzeProperties(BlockBehaviour.Properties properties) {
-        return properties.sound(SoundType.COPPER).strength(3, 6).mapColor(MapColor.COLOR_ORANGE);
+        return properties.sound(BlockSoundSets.COPPER).strength(3, 6).mapColor(MapColor.COLOR_ORANGE);
     }
 
     public static BlockBehaviour.@NotNull Properties bronzeProperties() {
@@ -185,7 +186,7 @@ public class ModBlocks {
         String name = (locked ? "locked_" : "") + "steel_door";
 
         return registerBlock(name, properties -> new SteelDoorBlock(properties, locked), BlockBehaviour.Properties.of().noOcclusion()
-                .sound(SoundType.METAL)
+                .sound(BlockSoundSets.METAL)
                 .strength(5)
                 .requiresCorrectToolForDrops());
     }

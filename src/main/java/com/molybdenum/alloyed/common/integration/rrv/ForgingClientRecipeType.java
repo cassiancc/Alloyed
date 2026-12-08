@@ -36,31 +36,8 @@ public class ForgingClientRecipeType implements ReliableClientRecipeType {
     }
 
     @Override
-    public int getSlotCount() {
-        return 11;
-    }
-
-    @Override
     public int getPriority() {
         return 5;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition builder) {
-        //ingredients
-        builder.addItemSlot(0, 2, 3);
-        builder.addItemSlot(1, 20, 3);
-        builder.addItemSlot(2, 38, 3);
-        builder.addItemSlot(3, 2, 21);
-        builder.addItemSlot(4, 20, 21);
-        builder.addItemSlot(5, 38, 21);
-        builder.addItemSlot(6, 2, 39);
-        builder.addItemSlot(7, 20, 39);
-        builder.addItemSlot(8, 38, 39);
-        // fuel
-        builder.addItemSlot(9, 66, 39);
-        //output
-        builder.addItemSlot(10, 94, 12);
     }
 
     @Override

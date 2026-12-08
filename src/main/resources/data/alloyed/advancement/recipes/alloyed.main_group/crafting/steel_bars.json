@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:crafting/steel_bars"
+        "recipes": "alloyed:crafting/steel_bars"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

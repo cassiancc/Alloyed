@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:crafting/steel_sheet_stairs"
+        "recipes": "alloyed:crafting/steel_sheet_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

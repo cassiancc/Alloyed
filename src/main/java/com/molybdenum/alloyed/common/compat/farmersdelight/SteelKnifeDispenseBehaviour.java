@@ -5,7 +5,5 @@ import vectorwing.farmersdelight.common.block.entity.dispenser.CuttingBoardDispe
 
 public class SteelKnifeDispenseBehaviour {
     public static void register() {
-        CuttingBoardDispenseBehavior
-                .registerBehaviour(FDCompatItems.STEEL_KNIFE.get(), new CuttingBoardDispenseBehavior());
     }
 }

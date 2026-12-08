@@ -179,7 +179,9 @@ dependencies {
     compileOnly("maven.modrinth:create-deco:${property("deps.create_deco")}")
 
     implementation("maven.modrinth:always-a-bigger-fish:${property("deps.bigger_fish")}")
-
+    implementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel_api")}+${property("deps.minecraft")}"){
+        exclude("net.fabricmc")
+    }
     compileOnly("maven.modrinth:create-fly:${property("deps.create")}")
 }
 
@@ -265,6 +267,7 @@ publishMods {
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
         optional("rrv")
+        requires("asphodel-api")
 
     }
 
@@ -275,7 +278,7 @@ publishMods {
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
         optional("rrv")
-        optional("mcqoy")
+        requires("asphodel-api")
         client=true
         server=true
     }

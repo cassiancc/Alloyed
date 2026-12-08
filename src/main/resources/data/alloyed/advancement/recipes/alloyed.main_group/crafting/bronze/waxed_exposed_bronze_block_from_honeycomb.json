@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:crafting/bronze/waxed_exposed_bronze_block_from_honeycomb"
+        "recipes": "alloyed:crafting/bronze/waxed_exposed_bronze_block_from_honeycomb"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

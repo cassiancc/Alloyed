@@ -10,7 +10,6 @@
     "create.BeltModelMixin",
     "create.CogwheelBlockMixin",
     "create.ShaftBlockMixin",
-    "fishing.FishingHookMixin",
     "shears.EntityMixin",
     "shears.LeashFenceKnotEntityMixin",
     "shears.ShearableBlocksMixin",

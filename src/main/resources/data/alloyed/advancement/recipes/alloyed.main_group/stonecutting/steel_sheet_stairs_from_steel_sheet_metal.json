@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:stonecutting/steel_sheet_stairs_from_steel_sheet_metal"
+        "recipes": "alloyed:stonecutting/steel_sheet_stairs_from_steel_sheet_metal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

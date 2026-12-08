@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alloyed:crafting/steel_trapdoor"
+        "recipes": "alloyed:crafting/steel_trapdoor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
