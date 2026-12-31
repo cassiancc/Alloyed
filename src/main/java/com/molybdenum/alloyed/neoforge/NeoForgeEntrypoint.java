@@ -4,7 +4,6 @@ package com.molybdenum.alloyed.neoforge;
 import com.molybdenum.alloyed.AlloyedClient;
 import com.molybdenum.alloyed.client.registry.ModSoundEvents;
 import com.molybdenum.alloyed.client.screen.ForgeScreen;
-import com.molybdenum.alloyed.common.CommonEventsHandler;
 import com.molybdenum.alloyed.common.compat.create.CreateAlloyedBlocks;
 import com.molybdenum.alloyed.common.compat.create.CreateCompat;
 import com.molybdenum.alloyed.common.compat.createdeco.CreateAlloyedDecoBlocks;
@@ -52,7 +51,6 @@ public class NeoForgeEntrypoint {
 			eventBus.addListener(CreateCompat::addBlocks);
 			eventBus.addListener(CreateCompat::modifyTabs);
 		}
-		eventBus.addListener(NeoForgeEntrypoint::commonSetup);
 		eventBus.addListener(NeoForgeEntrypoint::onRegister);
 		eventBus.addListener(NeoForgeEntrypoint::menuSetup);
 		eventBus.addListener(NeoForgeEntrypoint::packSetup);
@@ -82,10 +80,6 @@ public class NeoForgeEntrypoint {
 
 	public static void menuSetup(RegisterMenuScreensEvent event) {
 		event.register(ModMenuTypes.FORGE_MENU.get(), ForgeScreen::new);
-	}
-
-	public static void commonSetup(FMLCommonSetupEvent event) {
-		CommonEventsHandler.setupCommon();
 	}
 
 	public static void packSetup(AddPackFindersEvent event) {

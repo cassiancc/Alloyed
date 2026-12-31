@@ -1,7 +1,6 @@
 package com.molybdenum.alloyed.fabric;
 //? fabric {
 import com.molybdenum.alloyed.Alloyed;
-import com.molybdenum.alloyed.common.CommonEventsHandler;
 import com.molybdenum.alloyed.common.compat.create.CreateAlloyedBlocks;
 import com.molybdenum.alloyed.common.compat.create.CreateCompat;
 import com.molybdenum.alloyed.common.item.ModCreativeModeTab;
@@ -21,7 +20,6 @@ public class FabricEntrypoint implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		Alloyed.init();
-		CommonEventsHandler.setupCommon();
 		if (Alloyed.CONFIG.integratedForges)
 			ResourceManagerHelper.registerBuiltinResourcePack(Alloyed.asResource("integrated_forges"), FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow(), ResourcePackActivationType.DEFAULT_ENABLED);
 		if (FabricLoader.getInstance().isModLoaded("create")) {
