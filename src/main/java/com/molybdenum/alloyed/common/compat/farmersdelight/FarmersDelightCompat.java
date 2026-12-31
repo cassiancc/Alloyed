@@ -8,8 +8,4 @@ public class FarmersDelightCompat {
     public static Item newSteelKnife(Item.Properties properties) {
         return new SteelKnife(properties.attributes(KnifeItem.createAttributes(ModItemTiers.STEEL, 0.5F, -2.0F)).durability(ModItemTiers.STEEL.durability()));
     }
-
-    public static void steelKnifeDispenseBehaviour() {
-        SteelKnifeDispenseBehaviour.register();
-    }
 }

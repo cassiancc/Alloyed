@@ -1,2 +1,2 @@
 ### Fixed
-- Mod loaded condition with Farmer's Delight installed but not Create.
+- Crash with Farmer's Delight 1.3.5.

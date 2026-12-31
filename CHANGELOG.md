@@ -5,6 +5,7 @@
 - Turkish translation (thanks @Zeynep!)
 
 ### Fixed
+- Fishing rod model not changing on 1.21.1.
 - Encasing not working on NeoForge.
 - Transparency issues on NeoForge.
 - Lighting issues with LambDynamicLights.
@@ -33,11 +34,8 @@
 
 ## [3.0.4]
 
-### Added
-- When Always a Bigger Fish is present, Steel Fishing Rods now work as baited rods.
-
 ### Fixed
-- Steel Knives, Shears, and Fishing Rods now have a repair ingredient.
+- Crash without Create on NeoForge.
 
 ## [3.0.3]
 
