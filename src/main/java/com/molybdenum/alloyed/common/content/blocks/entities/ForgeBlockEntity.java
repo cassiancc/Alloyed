@@ -175,17 +175,34 @@ public class ForgeBlockEntity extends BlockEntity implements
 		super.setChanged();
 	}
 
+	private static boolean canAcceptResult(ForgeBlockEntity entity, ItemStack result) {
+		if (result.isEmpty()) {
+			return false;
+		}
+		ItemStack outputSlot = entity.getItem(RESULT_SLOT_INDEX);
+		if (outputSlot.isEmpty()) {
+			return true;
+		}
+		if (!ItemStack.isSameItemSameComponents(outputSlot, result)) {
+			return false;
+		}
+		int maxStackSize = Math.min(entity.getMaxStackSize(), outputSlot.getMaxStackSize());
+		return outputSlot.getCount() + result.getCount() <= maxStackSize;
+	}
+
 	private static boolean hasRecipe(ForgeBlockEntity entity) {
 		Level level = entity.level;
+		if (level == null) {
+			return false;
+		}
 		BlockPos pos = entity.getBlockPos();
 
 		RecipeWrapper inventory = new RecipeWrapper(entity.itemHandler);
 
-		if (!inventory.getItem(10).isEmpty() && !inventory.getItem(10).isStackable()) {
-			return false;
-		}
-
 		if (entity.currentRecipe != null) {
+			if (!canAcceptResult(entity, entity.currentRecipe.assemble(inventory, level.registryAccess()))) {
+				return false;
+			}
 			return startCraftIfFueled(entity, pos, level, entity.currentRecipe.getCookTime());
 		}
 
@@ -193,13 +210,21 @@ public class ForgeBlockEntity extends BlockEntity implements
 		if (level instanceof ServerLevel serverLevel) {
 			Optional<RecipeHolder<ShapedForgingRecipe>> shapedRecipeRecipeHolder = entity.quickShapedCheck.getRecipeFor(inventory, serverLevel);
 			if (shapedRecipeRecipeHolder.isPresent()) {
-				entity.currentRecipe = shapedRecipeRecipeHolder.get().value();
-				return startCraftIfFueled(entity, pos, level, shapedRecipeRecipeHolder.get().value().getCookTime());
+				ShapedForgingRecipe recipe = shapedRecipeRecipeHolder.get().value();
+				if (!canAcceptResult(entity, recipe.assemble(inventory, serverLevel.registryAccess()))) {
+					return false;
+				}
+				entity.currentRecipe = recipe;
+				return startCraftIfFueled(entity, pos, level, recipe.getCookTime());
 			}
 			Optional<RecipeHolder<ShapelessForgingRecipe>> recipeMatch = entity.quickCheck.getRecipeFor(inventory, serverLevel);
 			if (recipeMatch.isPresent()) {
-				entity.currentRecipe = recipeMatch.get().value();
-				return startCraftIfFueled(entity, pos, level, recipeMatch.get().value().getCookTime());
+				ShapelessForgingRecipe recipe = recipeMatch.get().value();
+				if (!canAcceptResult(entity, recipe.assemble(inventory, serverLevel.registryAccess()))) {
+					return false;
+				}
+				entity.currentRecipe = recipe;
+				return startCraftIfFueled(entity, pos, level, recipe.getCookTime());
 			}
 		}
 		entity.currentRecipe = null;
@@ -265,16 +290,21 @@ public class ForgeBlockEntity extends BlockEntity implements
 		}
 
 		AbstractForgingRecipe currentRecipe = entity.currentRecipe;
-		if (currentRecipe != null) {
+		if (currentRecipe != null && entity.level != null) {
 			ItemStack result = currentRecipe.assemble(new RecipeWrapper(entity.itemHandler), entity.level.registryAccess());
+			if (!canAcceptResult(entity, result)) {
+				entity.resetProgress();
+				return;
+			}
 			for(int i = 0; i < 9; ++i) {
 				ItemStack slotStack = entity.itemHandler.getStackInSlot(i);
-				if (remainder(slotStack) != null) {
+				ItemStack remainderStack = remainder(slotStack);
+				if (!remainderStack.isEmpty()) {
 					Direction direction = entity.getBlockState().getValue(ForgeBlock.FACING).getCounterClockWise();
 					double x = (double)entity.worldPosition.getX() + 0.5 + (double)direction.getStepX() * 0.25;
 					double y = (double)entity.worldPosition.getY() + 0.7;
 					double z = (double)entity.worldPosition.getZ() + 0.5 + (double)direction.getStepZ() * 0.25;
-					spawnItemEntity(entity.level, remainder(entity.itemHandler.getStackInSlot(i)), x, y, z, (float)direction.getStepX() * 0.08F, 0.25, (float)direction.getStepZ() * 0.08F);
+					spawnItemEntity(entity.level, remainderStack, x, y, z, (float)direction.getStepX() * 0.08F, 0.25, (float)direction.getStepZ() * 0.08F);
 				}
 			}
 
